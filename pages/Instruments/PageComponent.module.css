@@ -1,0 +1,59 @@
+.section {
+    padding: 2rem;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.headingWrapper {
+    margin-bottom: 2rem;
+}
+
+.instrumentGrid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 👈 4 columns */
+    gap: 1rem;
+}
+
+.instrumentBlock {
+    background-color: #f9f9f9;
+    padding: 1rem;
+    text-align: center;
+}
+
+.instrumentLink {
+    text-decoration: none;
+    color: #0070f3;
+    cursor: pointer;
+    padding: 0.5rem;
+    display: inline-block;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+  }
+.instrumentBlock:hover{
+    background-color: #ffd700 !important;
+    color: #000 !important;
+}
+.bgDarkYellow {
+    background-color: #ffd700 !important;
+}
+
+
+/*    */
+  
+  .active {
+    font-weight: bold;
+  }
+  
+  .inactive {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  
+  .selected {
+    background-color: #ffd700 !important;
+    color: #000;
+  }
+  
