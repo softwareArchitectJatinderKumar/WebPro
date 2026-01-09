@@ -18,6 +18,7 @@
 # profiling files
 chrome-profiler-events*.json
 # IDEs and editors
+
 /.idea
 .project
 .classpath

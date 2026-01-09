@@ -1,7 +1,7 @@
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import myAppWebService from '../utils/myAppWebService';
-import Header from '../components/Header/Header';
+// import Header from '../components/Header/Header';
 
 const OurInstruments = () => {
   const router = useRouter();
@@ -65,7 +65,7 @@ const OurInstruments = () => {
 
   return (
     <>
-      <Header />
+      {/* <Header /> */}
     <div className="container mt-5">
       <h1>Instrument Details</h1>
       {instrumentDetails ? (

@@ -1,29 +1,21 @@
-import { useEffect } from 'react';
-import Head from 'next/head';
-import Header from '../components/Header/Header';
 import 'bootstrap/dist/css/bootstrap.min.css';
-// import BootstrapClient from '../components/BootstrapClient';
-function MyApp({ Component, pageProps }) {
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      import('bootstrap/dist/js/bootstrap.bundle.min.js').catch((err) =>
-        console.error('Bootstrap JS loading error:', err)
-      );
-    }
-  }, []);
+// import '../styles/globals.css';
+import App from 'next/app';
+import RemoteHeader from '../components/RemoteHeader';
+import RemoteFooter from '../components/RemoteFooter';
+import Head from 'next/head';
 
-
+function MyApp({ Component, pageProps, headerHtml, footerHtml }) {
   return (
     <>
       <Head>
-        {/* <link rel="stylesheet" href="https://www.lpu.in/css/radio-checkbox.css" type="text/css" />
-        <link href="https://cdn.jsdelivr.net/npm/sweetalert2@7.28.11/dist/sweetalert2.min.css" rel="stylesheet" />
-        <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-        <link rel="stylesheet" href="https://www.lpu.in/lpu-assets/css/footer.css" type="text/css" />
-        <script src="https://www.lpu.in/js/jquery.popupwindow.js" defer></script>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-        <link rel="stylesheet" href="https://www.lpu.in/lpu-assets/css/custom.css" type="text/css" />
-        <link rel="stylesheet" href="https://www.lpu.in/lpu-assets/css/header.css" type="text/css" />
+        <script src="https://www.lpu.in/lpu-assets/js/jquery.js"></script>
+        <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+        <title>LPU -- Central Instrumentation Facility</title>
         <meta name="description"
           content="LPU Ranks 38th amongst all government private universities in India, NIRF Rankings-2023. LPU offering best diploma, undergraduate, postgraduate and doctorate (Ph.D) courses in Management (BBA/MBA), Engineering (B.Tech/M.Tech), Pharma, Science, Agriculture, Fashion, Law, Journalism, Hotel Management and Computer Application (BCA/MCA)" />
         <meta name="keywords"
@@ -45,44 +37,81 @@ function MyApp({ Component, pageProps }) {
         <link rel="preconnect" href="http://www.lpu.in" />
         <link rel="dns-prefetch" href="http://www.lpu.in" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="true" />
-        <link rel="preload stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap"
-          as="font" /> */}
-        {/* <link rel="stylesheet" href="https://www.lpu.in/lpu-assets/css/bootstrap.css" type="text/css" /> */}
-        {/* <link rel="stylesheet" href="https://www.lpu.in/lpu-assets/style.css" type="text/css" /> */}
-        {/* <link rel="stylesheet" href="https://www.lpu.in/lpu-assets/css/font-icons.css" type="text/css" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+
+        <link rel="stylesheet" href="https://www.lpu.in/lpu-assets/css/bootstrap.css" type="text/css" />
+
+        <link rel="stylesheet" href="https://www.lpu.in/lpu-assets/style.css" type="text/css" />
+        <link rel="stylesheet" href="https://www.lpu.in/lpu-assets/css/font-icons.css" type="text/css" />
         <link rel="stylesheet" href="https://www.lpu.in/lpu-assets/css/animate.css" type="text/css" />
         <link rel="stylesheet" href="https://www.lpu.in/lpu-assets/css/magnific-popup.css" type="text/css" />
         <link rel="stylesheet" href="https://www.lpu.in/lpu-assets/css/custom.css" type="text/css" />
         <link rel="stylesheet" href="https://www.lpu.in/lpu-assets/css/header.css" type="text/css" />
         <link rel="stylesheet" href="https://www.lpu.in/lpu-assets/slick/slick.css" type="text/css" />
         <script src="https://www.lpu.in/lpu-assets/js/plugins.js" rel="preload" as="script"></script>
-        <script src="https://www.lpu.in/lpu-assets/slick/slick.js" rel="preload" as="script"></script> */}
-        {/* <style>
-    .cif-login,
-    .cif-register {
-      background-color: rgba(0, 0, 0, .05);
-      padding: 15px;
-    }
-
-    .cif-login .cif-input-group {
-      position: relative;
-    }
-
-    .cif-register label {
-      text-transform: none !important;
-    }
-  </style> */}
+        <script src="https://www.lpu.in/lpu-assets/slick/slick.js" rel="preload" as="script"></script>
+        <script src="https://www.lpu.in/lpu-assets/js/functions.js" rel="preload" as="script"></script>
       </Head>
-      {/* <Header /> */}
-      <div className="d-flex flex-column min-vh-100" >
-        <main className="flex-fill container-fluid" >
-          <Component {...pageProps} />
-        </main>
-      </div>
+      <RemoteHeader html={headerHtml} />
+      <main className="flex-fill container-fluid mb-5 pb-4">
+        <Component {...pageProps} />
+      </main>
+      <RemoteFooter html={footerHtml} />
     </>
   );
-
 }
 
+// This runs on the server for every request
+MyApp.getInitialProps = async (appContext) => {
+  const appProps = await App.getInitialProps(appContext);
+
+  const userAgent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
+
+  try {
+    const [headerRes, footerRes] = await Promise.all([
+      fetch('https://includepages.lpu.in/newlpu/header.php', { headers: { 'User-Agent': userAgent } }),
+      fetch('https://includepages.lpu.in/newlpu/footer.php', { headers: { 'User-Agent': userAgent } }) // Assuming footer exists
+    ]);
+
+    const headerHtml = await headerRes.text();
+    const footerHtml = await footerRes.text();
+
+    return { ...appProps, headerHtml, footerHtml };
+  } catch (error) {
+    console.error("Fetch Error:", error);
+    return { ...appProps, headerHtml: '', footerHtml: '' };
+  }
+};
+
 export default MyApp;
+
+// import { useEffect } from 'react';
+// import 'bootstrap/dist/css/bootstrap.min.css';
+// import RemoteFooter from '../components/RemoteFooter';
+// import RemoteHeader from "../components/RemoteHeader";
+// function MyApp({ Component, pageProps }) {
+//   useEffect(() => {
+//     if (typeof window !== 'undefined') {
+//       import('bootstrap/dist/js/bootstrap.bundle.min.js').catch((err) =>
+//         console.error('Bootstrap JS loading error:', err)
+//       );
+//     }
+//   }, []);
+
+
+//   return (
+//     <>
+//         <RemoteHeader />
+//       <div className="d-flex flex-column min-vh-100" >
+//         <main className="flex-fill container-fluid" >
+//           <Component {...pageProps} />
+//         </main>
+//       </div>
+//         <RemoteFooter />
+//     </>
+//   );
+
+// }
+
+// export default MyApp;

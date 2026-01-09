@@ -113,92 +113,45 @@ export default function index() {
         </div>
       </section>
 
-<section className={styles.section}>
-      <div className="container">
-        {/* Main Heading Section */}
-        <div className={`${styles.headingWraper} mb-4`}>
-          <div className={styles.mainHead}>
-            <h2 className="fw-bold">Facilities</h2>
-            <div className="call-action">
-              {/* Optional: Add Link here if needed */}
-            </div>
-          </div>
-        </div>
-
-        <p className="mb-4">
-          CIF is equipped with sophisticated instruments to carry out spectral measurements, 
-          structure determination and chemical analysis. Click on the instrument name in the 
-          following table to view their description.
-        </p>
-
-        {/* Instruments Grid */}
-        <div className="row">
-          {instruments.map((instrument) => (
-            <div className="col-md-3" key={instrument.id}>
-              
-              {/* Image Container using Module Styles */}
-              <div className={`${styles.imgContainer} mb-3`}>
-                <img
-                  src={instrument.imageUrl || '/default-placeholder.png'}
-                  alt={instrument.instrumentName || 'Instrument'}
-                  className={styles.imgFluid}
-                  loading="lazy"
-                />
-              </div>
-
-              {/* Instrument Link Block */}
-              <div className={`${styles.instrumentBlock} mb-5`}>
-                <Link
-                  className={styles.instrumentLink}
-                  href={{
-                    pathname: '/OurInstruments',
-                    query: {
-                      name: instrument.instrumentName?.slice(0, 100) || 'Unknown',
-                      id: instrument.id,
-                      categoryId: instrument.categoryId,
-                      imageUrl: instrument.imageUrl || '/default-placeholder.png',
-                    },
-                  }}
-                >
-                  {instrument.instrumentName || 'Unknown Instrument'}
-                </Link>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-      {/* <section className="section ">
+      <section className={styles.section}>
         <div className="container">
-          <div className="heading-wraper mb-4">
-            <div className="main-head">
-              <h2>Facilities</h2>
+          {/* Main Heading Section */}
+          <div className={`${styles.headingWraper} mb-4`}>
+            <div className={styles.mainHead}>
+              <h2 className="fw-bold">Facilities</h2>
               <div className="call-action">
-              
+                {/* Optional: Add Link here if needed */}
               </div>
             </div>
           </div>
-          <p>
-            CIF is equipped with sophisticated instruments to carry out spectral measurements, structure determination
-            and chemical analysis. Click on the instrument name in the following table to view their description.
+
+          <p className="mb-4">
+            CIF is equipped with sophisticated instruments to carry out spectral measurements,
+            structure determination and chemical analysis. Click on the instrument name in the
+            following table to view their description.
           </p>
 
-          <div className="row influ-latest-video cif-facilties">
-            {instruments.slice(0, 2).map((instrument) => (
+          {/* Instruments Grid */}
+          <div className="row">
+            {instruments.map((instrument) => (
               <div className="col-md-3" key={instrument.id}>
-                <div className="mb-4 img-container">
-                  <img
-                    src={instrument.imageUrl} // Fallback image if URL is missing
-                    alt={instrument.instrumentName || 'Instrument'}
-                    className="img-fluid"
-                    loading="lazy"
 
+                {/* Image Container using Module Styles */}
+                <div className={`${styles.imgContainer} mb-3`}>
+                  <img
+                    src={instrument.imageUrl || '/default-placeholder.png'}
+                    alt={instrument.instrumentName || 'Instrument'}
+                    className={styles.imgFluid}
+                    loading="lazy"
                   />
                 </div>
-                <div className="mb-5">
+
+                {/* Instrument Link Block */}
+                <div className={`${styles.instrumentBlock} mb-5`}>
                   <Link
+                    className={styles.instrumentLink}
                     href={{
-                      pathname: '/OurInstruments', // Static file name
+                      pathname: '/OurInstruments',
                       query: {
                         name: instrument.instrumentName?.slice(0, 100) || 'Unknown',
                         id: instrument.id,
@@ -209,32 +162,13 @@ export default function index() {
                   >
                     {instrument.instrumentName || 'Unknown Instrument'}
                   </Link>
-
-                  <Link
-                    href={{
-                      pathname: '/ourInstruments/[id]',
-                      query: {name: instrument.instrumentName
-                        ? instrument.instrumentName.slice(0, 10)
-                        : 'Unknown', id: instrument.id, categoryId: instrument.categoryId },
-                      // query: {
-                      //   name: instrument.instrumentName
-                      //     ? instrument.instrumentName.slice(0, 10)
-                      //     : 'Unknown',
-                      //   id: instrument.id,
-                      //   categoryId: instrument.categoryId,
-                      // },
-                    }}
-                  >
-                    {instrument.instrumentName || 'Unknown Instrument'}
-                  </Link>
                 </div>
               </div>
             ))}
           </div>
-
         </div>
-      </section> */}
-      <section className="section industry-partners-grid">
+      </section>
+      {/* <section className="section industry-partners-grid">
         <div className="container">
           <div className="placement-grid align-items-center">
             <div className="placement-stats">
@@ -393,7 +327,7 @@ export default function index() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
     </>
 
   )
